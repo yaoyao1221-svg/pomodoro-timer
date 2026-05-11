@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="pomodoro-count" id="pomodoroCount">第 0/4 轮</div>
+
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="focus">专注</button>
+      <button class="mode-btn" data-mode="shortBreak">短休息</button>
+      <button class="mode-btn" data-mode="longBreak">长休息</button>
+    </div>
+
+    <div class="timer-ring">
+      <svg viewBox="0 0 200 200" class="progress-ring">
+        <circle
+          class="progress-ring-bg"
+          cx="100" cy="100" r="88"
+          fill="none"
+          stroke="#3a3a3a"
+          stroke-width="8"
+        />
+        <circle
+          id="progressCircle"
+          class="progress-ring-fill"
+          cx="100" cy="100" r="88"
+          fill="none"
+          stroke="#e74c3c"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-dasharray="552.92"
+          stroke-dashoffset="0"
+        />
+      </svg>
+      <div class="timer-display">
+        <div class="timer-time" id="timerDisplay">25:00</div>
+        <div class="timer-state" id="stateLabel">准备开始</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">开始专注</button>
+      <button class="btn btn-secondary" id="btnReset">重置</button>
+    </div>
+  </div>
+
+  <script src="timer.js"></script>
+</body>
+</html>
